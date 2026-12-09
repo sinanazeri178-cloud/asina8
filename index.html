@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#4b211b">
+  <meta name="description" content="آسینا؛ بازی واژه‌یابی فارسی">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>آسینا | بازی واژه‌یابی</title>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <div class="brand"><img src="assets/icon.svg" alt="نشان آسینا"><div><strong>آسینا</strong><small>بازی واژه‌یابی</small></div></div>
+    <div class="stats"><span>🪙 <b id="coins">250</b></span><button id="soundBtn" class="icon-btn" aria-label="صدا">♫</button></div>
+  </header>
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="ornament">✦　❖　✦</div>
+        <p class="eyebrow">یک ماجراجویی واژه‌ای</p>
+        <h1>ذهن خودت را<br><em>به چالش بکش</em></h1>
+        <p class="lead">حروف را کنار هم بچین و واژه‌های پنهان را پیدا کن.</p>
+        <button id="playBtn" class="primary">شروع بازی <span>←</span></button>
+        <div class="hero-foot">۵۰۰ مرحله برای کشف کردن</div>
+      </div>
+      <div class="home-cards">
+        <button class="feature-card" id="levelsBtn"><span class="feature-icon">▦</span><span><b>مراحل</b><small>پیشرفت بازی</small></span><span class="chevron">‹</span></button>
+        <button class="feature-card" id="helpBtn"><span class="feature-icon">؟</span><span><b>راهنما</b><small>چطور بازی کنیم؟</small></span><span class="chevron">‹</span></button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-head">
+        <button id="backBtn" class="icon-btn">⌂</button>
+        <div class="stage-label">مرحله <b id="stageNo">۱</b> از ۵۰۰</div>
+        <div class="progress"><i id="progressBar"></i></div>
+      </div>
+      <div class="puzzle-panel">
+        <div class="seal">✧</div>
+        <p class="eyebrow">واژه‌ی پنهان را پیدا کن</p>
+        <div id="answerSlots" class="answer-slots"></div>
+        <div id="message" class="message">حروف را انتخاب کن</div>
+      </div>
+      <div class="letter-area"><div id="letters" class="letters"></div></div>
+      <div class="game-actions">
+        <button id="shuffleBtn" class="secondary">⤨ جابه‌جایی</button>
+        <button id="hintBtn" class="secondary">💡 راهنمایی <small>۵۰</small></button>
+        <button id="clearBtn" class="secondary">پاک کردن</button>
+      </div>
+      <button id="nextBtn" class="primary next" hidden>مرحله بعد <span>←</span></button>
+    </section>
+
+    <section id="levelsScreen" class="screen">
+      <div class="subhead"><button class="icon-btn home-return">⌂</button><h2>مراحل بازی</h2></div>
+      <p class="muted">مرحله‌های بازشده را انتخاب کن.</p>
+      <div id="levelGrid" class="level-grid"></div>
+    </section>
+  </main>
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card"><button id="closeModal" class="modal-close">×</button><div class="modal-symbol">✦</div><h2 id="modalTitle">راهنمای بازی</h2><p id="modalText">حروف را انتخاب کن تا واژه‌ی درست ساخته شود.</p><button id="modalOk" class="primary">متوجه شدم</button></div>
+  </div>
+  <footer>ساخته‌شده با علاقه به واژه‌های فارسی <span>✦</span></footer>
+  <script src="data/stages.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
